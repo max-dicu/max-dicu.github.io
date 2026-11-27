@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxi D. Studio – Spiele</title>
+<meta name="description" content="Alle Spiele von Maxi D. Studio: Viktors Apokalypse, Viktors Flatter-Flug und Viktors Nachtschicht.">
+<style>
+  :root { --bg: #0b0b10; --card: #16161f; --line: #2a2a38; --text: #f2f0ea; --muted: #a6a3b3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 50% -10%, #2a1420, transparent), var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 16px 56px; }
+  header { text-align: center; margin-bottom: 34px; }
+  .studio { letter-spacing: 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; }
+  h1 { margin: 10px 0 6px; font-size: clamp(30px, 7vw, 52px); font-weight: 900; letter-spacing: 1px; }
+  .sub { color: var(--muted); font-size: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  a.card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
+  a.card:hover, a.card:focus-visible { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 30px -10px var(--accent); outline: none; }
+  .cover { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 72px; background: var(--grad); position: relative; }
+  .cover::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 2px, transparent 2px 4px); }
+  .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .name { font-size: 22px; font-weight: 800; }
+  .desc { color: var(--muted); font-size: 15px; line-height: 1.45; flex: 1; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .tag { font-size: 12px; padding: 4px 9px; border-radius: 999px; background: #22222e; color: #cfcbe0; }
+  .play { margin-top: 12px; text-align: center; padding: 12px; border-radius: 12px; background: var(--accent); color: #111; font-weight: 800; font-size: 16px; }
+  footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="studio">Maxi D. Studio</div>
+      <h1>Wähle dein Spiel</h1>
+      <div class="sub">Direkt im Browser – am Laptop und auf dem Handy</div>
+    </header>
+    <div class="grid">
+      <a class="card" href="https://max-dicu.github.io/viktors-apokalypse/" style="--accent:#e0443a;--grad:linear-gradient(160deg,#5a0f12,#1a0a10)">
+        <div class="cover">🧟</div>
+        <div class="body">
+          <div class="name">Viktors Apokalypse</div>
+          <div class="desc">Überlebe in einer offenen 3D-Welt voller Monster, Bosse, Portale und geheimer Welten.</div>
+          <div class="tags"><span class="tag">3D</span><span class="tag">Survival</span><span class="tag">Multiplayer</span></div>
+          <div class="play">▶ Spielen</div>
+        </div>
+      </a>
+      <a class="card" href="https://max-dicu.github.io/summ-game/" style="--accent:#ffcf3a;--grad:linear-gradient(160deg,#1d4f8a,#0d1f3a)">
+        <div class="cover">🐦</div>
+        <div class="body">
+          <div class="name">Viktors Flatter-Flug</div>
+          <div class="desc">Flieg durch die Lücken – so weit du kannst. Mit Splitscreen-Multiplayer gegen Freunde.</div>
+          <div class="tags"><span class="tag">Arcade</span><span class="tag">Highscore</span><span class="tag">Multiplayer</span></div>
+          <div class="play">▶ Spielen</div>
+        </div>
+      </a>
+      <a class="card" href="https://max-dicu.github.io/viktors-nachtschicht/" style="--accent:#9a7bff;--grad:linear-gradient(160deg,#1a1236,#07060f)">
+        <div class="cover">🌙</div>
+        <div class="body">
+          <div class="name">Viktors Nachtschicht</div>
+          <div class="desc">Überstehe die Nacht im Sicherheitsraum – Kameras im Blick, Türen zu. Bis zu 4 Spieler im Koop.</div>
+          <div class="tags"><span class="tag">Horror</span><span class="tag">Koop</span><span class="tag">bis 4 Spieler</span></div>
+          <div class="play">▶ Spielen</div>
+        </div>
+      </a>
+    </div>
+    <footer>© Maxi D. Studio</footer>
+  </div>
+</body>
+</html>
