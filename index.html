@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maxi D. Studio – Spiele</title>
-<meta name="description" content="Alle Spiele von Maxi D. Studio: Viktors Apokalypse, Viktors Flatter-Flug, Viktors Nachtschicht und Richards Einkaufszentrum.">
+<meta name="description" content="Alle Spiele von Maxi D. Studio: Viktors Apokalypse, Viktors Flatter-Flug, Viktors Nachtschicht, Richards Einkaufszentrum und Sophies Winter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,7 @@ h1::after{color:#ff2bd6;mix-blend-mode:screen;animation:g2 2.7s infinite steps(1
 .sec{display:flex;align-items:end;justify-content:space-between;margin:40px 0 18px;gap:10px;flex-wrap:wrap}
 .sec h3{font-family:'Bungee',sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);margin:0}
 .sec small{font-family:'VT323',monospace;font-size:20px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px;perspective:1100px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;perspective:1100px}
 .card{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;border-radius:22px;padding:2px;text-decoration:none;color:inherit;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;background:rgba(255,255,255,.1);opacity:0;translate:0 40px}
 .card.in{opacity:1;translate:0 0;transition:transform .15s ease-out,box-shadow .3s,opacity .7s,translate .7s cubic-bezier(.2,.9,.3,1.2)}
 .card:hover,.card:focus-visible{background:conic-gradient(from var(--ang),var(--c),transparent 35%,#fff 50%,transparent 65%,var(--c));animation:spin 3s linear infinite;box-shadow:0 30px 60px -20px var(--c);outline:none}
@@ -117,7 +117,7 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
 <main>
   <nav>
     <div class="logo"><i></i>MAXI D. STUDIO</div>
-    <div class="navr"><div class="live"><b></b><span id="liveTxt">4 SPIELE ONLINE</span></div><button class="ib snd" id="snd" title="Sound">🔇</button></div>
+    <div class="navr"><div class="live"><b></b><span id="liveTxt">5 SPIELE ONLINE</span></div><button class="ib snd" id="snd" title="Sound">🔇</button></div>
   </nav>
   <header class="hero">
     <div class="kicker">▸ Spiele direkt im Browser ◂</div>
@@ -147,7 +147,7 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
   <div class="grid" id="grid"></div>
 
   <div class="feats">
-    <div class="fe"><b>4</b><span>Spiele – und es werden mehr</span></div>
+    <div class="fe"><b>5</b><span>Spiele – und es werden mehr</span></div>
     <div class="fe"><b>0 €</b><span>Komplett kostenlos, keine Werbung</span></div>
     <div class="fe"><b>📱💻</b><span>Läuft am Laptop und auf dem Handy</span></div>
     <div class="fe"><b>👥</b><span>Multiplayer &amp; Koop mit Freunden</span></div>
@@ -219,12 +219,29 @@ function sShop(){const cs=['#b84030','#8a1414','#d0d4e4','#d8b020','#3aa050','#4
   if(glitch>0){glitch-=dt;g.fillStyle='rgba(160,0,0,.45)';g.fillRect(0,0,W,H);g.drawImage(lowc,rnd(-6,6),0,W,H);}
   g.font='8px monospace';g.fillStyle='#cfc8a0';g.textAlign='left';g.fillText('03:33',4,9);};}
 
+function sSnow(){const fl=[...Array(70)].map(()=>({x:rnd(0,W),y:rnd(0,H),v:rnd(8,20),r:rnd(.6,1.6)}));const piles=[...Array(9)].map((_,i)=>({x:8+i*21,h:rnd(6,12)}));let cx=-30,dig=0;
+ return(g,t,dt)=>{const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#5a9ae8');sky.addColorStop(.6,'#a9d6ff');sky.addColorStop(1,'#ffe0f0');g.fillStyle=sky;g.fillRect(0,0,W,H);
+  g.fillStyle='#dde8f4';g.beginPath();g.moveTo(0,70);g.lineTo(30,48);g.lineTo(55,66);g.lineTo(90,40);g.lineTo(125,64);g.lineTo(160,46);g.lineTo(192,62);g.lineTo(192,80);g.lineTo(0,80);g.fill();
+  g.fillStyle='#f4f8ff';g.fillRect(0,78,W,H);
+  dig+=dt;if(dig>.6){dig=0;const p=piles[(Math.floor(t*2))%piles.length];if(Math.abs(p.x-96)<30)p.h=Math.max(1,p.h-2);}
+  piles.forEach(p=>{p.h=Math.min(12,p.h+dt*.4);g.fillStyle='#ffffff';g.beginPath();g.ellipse(p.x,82,10,p.h,0,Math.PI,0);g.fill();g.fillStyle='rgba(160,190,230,.5)';g.fillRect(p.x-10,81,20,1);});
+  const sx=96,sy=86,sw=Math.sin(t*5);g.fillStyle='#2a6ad8';g.fillRect(sx-5,sy-14,10,12);g.fillStyle='#d8343a';g.fillRect(sx-6,sy-15,12,3);g.fillStyle='#f6d2b0';g.beginPath();g.arc(sx,sy-20,5,0,7);g.fill();
+  g.fillStyle='#8a4a2a';g.fillRect(sx-6,sy-22,3,9);g.fillRect(sx+3,sy-22,3,9);g.fillStyle='#d8343a';g.beginPath();g.moveTo(sx-6,sy-23);g.quadraticCurveTo(sx,sy-34,sx+6,sy-23);g.fill();g.fillStyle='#fff';g.fillRect(sx-6,sy-24,12,2);g.beginPath();g.arc(sx+1,sy-32,2,0,7);g.fill();
+  g.fillStyle='#1a2a5a';g.fillRect(sx-4,sy-2,3,6);g.fillRect(sx+1,sy-2,3,6);
+  g.save();g.translate(sx+4,sy-10);g.rotate(.9+sw*.35);g.fillStyle='#8a5a32';g.fillRect(0,-1,16,2);g.fillStyle='#ff6a6a';g.fillRect(15,-3,5,6);g.restore();
+  if(sw>.7){g.fillStyle='#fff';for(let i=0;i<4;i++)g.fillRect(sx+18+i*3,sy-14-i*2-Math.random()*4,2,2);}
+  cx+=dt*14;if(cx>W+30)cx=-30;const cy=94,cb=Math.abs(Math.sin(t*10))*1;g.fillStyle='#f6f3ec';g.beginPath();g.ellipse(cx,cy-cb,8,4.5,0,0,7);g.fill();g.fillStyle='#cf7a2e';g.beginPath();g.ellipse(cx-3,cy-2-cb,3.5,2.5,.3,0,7);g.fill();g.fillStyle='#1d1a18';g.beginPath();g.ellipse(cx+3,cy-1-cb,2.5,2,0,0,7);g.fill();
+  g.fillStyle='#f6f3ec';g.beginPath();g.arc(cx+8,cy-4-cb,3.5,0,7);g.fill();g.fillStyle='#cf7a2e';g.beginPath();g.moveTo(cx+6,cy-6-cb);g.lineTo(cx+6.5,cy-10-cb);g.lineTo(cx+8,cy-7-cb);g.fill();g.fillStyle='#1d1a18';g.beginPath();g.moveTo(cx+9,cy-7-cb);g.lineTo(cx+10.5,cy-10-cb);g.lineTo(cx+11,cy-6-cb);g.fill();
+  g.strokeStyle='#cf7a2e';g.lineWidth=1.5;g.beginPath();g.moveTo(cx-8,cy-2);g.quadraticCurveTo(cx-13,cy-8+Math.sin(t*4)*2,cx-11,cy-12);g.stroke();
+  fl.forEach(p=>{p.y+=p.v*dt;p.x+=Math.sin(t+p.v)*.2;if(p.y>H){p.y=0;p.x=rnd(0,W);}g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill();});
+  g.font='bold 9px sans-serif';g.textAlign='left';g.fillStyle='#fff';g.fillText('🪙 '+Math.floor(1200+t*37),6,12);};}
 // ===================== GAMES =====================
 const GAMES=[
+ {id:'snow',name:'Sophies Winter',url:'https://max-dicu.github.io/sophies-winter/',c:'#6ad0ff',c2:'#ff6a8a',desc:'Schipp Schnee, verkauf ihn, kauf bessere Schaufeln und neue Gebiete – aber Grimmel schaufelt alles zu und Mathilda will gestreichelt werden.',tags:['3D','Simulator','Gemütlich'],isNew:true,scene:sSnow,best:()=>{try{const b=JSON.parse(ls('sophie-save1')||'{}');return b.total?'❄️ Schon '+Math.floor(b.total)+' Münzen verdient':null;}catch(e){return null;}}},
  {id:'apo',name:'Viktors Apokalypse',url:'https://max-dicu.github.io/viktors-apokalypse/',c:'#ff3b3b',c2:'#ff9a3c',desc:'Überlebe in einer offenen 3D-Welt voller Monster, Bosse, Portale und geheimer Welten – allein oder mit Freunden.',tags:['3D','Survival','Multiplayer'],scene:sApo,best:()=>null},
  {id:'flap',name:'Viktors Flatter-Flug',url:'https://max-dicu.github.io/summ-game/',c:'#ffcf3a',c2:'#2f9de6',desc:'Flieg durch die Lücken – so weit du kannst. Mit Splitscreen-Multiplayer gegen deine Freunde.',tags:['Arcade','Highscore','Multiplayer'],scene:sFlap,best:()=>{const b=+ls('summ-best');return b?`🏆 Dein Rekord: ${b}`:null;}},
  {id:'night',name:'Viktors Nachtschicht',url:'https://max-dicu.github.io/viktors-nachtschicht/',c:'#9a7bff',c2:'#ff3b8a',desc:'Überstehe die Nacht im Sicherheitsraum – Kameras im Blick, Türen zu. Bis zu 4 Spieler im Koop.',tags:['Horror','Koop','bis 4 Spieler'],scene:sNight,best:()=>{const n=+ls('viktor.night');return n>1?`🌙 Du bist bei Nacht ${n}`:null;}},
- {id:'shop',name:'Richards Einkaufszentrum',url:'https://max-dicu.github.io/richards-einkaufszentrum/',c:'#c8d86a',c2:'#b01818',desc:'Nachtschicht im verfallenen Supermarkt. Sortiere, kassiere Monster ab – und lauf, wenn Ruslan lächelt.',tags:['Horror','Retro-3D','Endlos-Modus'],isNew:true,scene:sShop,best:()=>{try{const b=JSON.parse(ls('richard-best')||'{}');if(b.endlos)return`🛒 Endlos-Rekord: ${fmt(b.endlos.t)}`;const w=Object.values(b).find(x=>x.w);return w?'🛒 Schicht überlebt ✓':null;}catch(e){return null;}}}];
+ {id:'shop',name:'Richards Einkaufszentrum',url:'https://max-dicu.github.io/richards-einkaufszentrum/',c:'#c8d86a',c2:'#b01818',desc:'Nachtschicht im verfallenen Supermarkt. Sortiere, kassiere Monster ab – und lauf, wenn Ruslan lächelt.',tags:['Horror','Retro-3D','Endlos-Modus'],scene:sShop,best:()=>{try{const b=JSON.parse(ls('richard-best')||'{}');if(b.endlos)return`🛒 Endlos-Rekord: ${fmt(b.endlos.t)}`;const w=Object.values(b).find(x=>x.w);return w?'🛒 Schicht überlebt ✓':null;}catch(e){return null;}}}];
 
 // ===================== RENDER LOOP =====================
 const views=[];function addView(cv,scene){const v={cv,g:cv.getContext('2d'),draw:scene(),vis:true};v.g.imageSmoothingEnabled=false;views.push(v);
@@ -295,7 +312,7 @@ function whoosh(){if(!soundOn||!ac())return;const t=AC.currentTime,o=AC.createOs
 
 // ===================== EASTER EGG =====================
 {const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];let p=0;
- addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':'4 SPIELE ONLINE';}});}
+ addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':'5 SPIELE ONLINE';}});}
 })();
 </script>
 </body>
