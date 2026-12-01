@@ -117,7 +117,7 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
 <main>
   <nav>
     <div class="logo"><i></i>MAXI D. STUDIO</div>
-    <div class="navr"><div class="live"><b></b><span id="liveTxt">5 SPIELE ONLINE</span></div><button class="ib snd" id="snd" title="Sound">🔇</button></div>
+    <div class="navr"><div class="live"><b></b><span id="liveTxt">6 SPIELE ONLINE</span></div><button class="ib snd" id="snd" title="Sound">🔇</button></div>
   </nav>
   <header class="hero">
     <div class="kicker">▸ Spiele direkt im Browser ◂</div>
@@ -322,7 +322,7 @@ function whoosh(){if(!soundOn||!ac())return;const t=AC.currentTime,o=AC.createOs
 
 // ===================== EASTER EGG =====================
 {const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];let p=0;
- addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':'5 SPIELE ONLINE';}});}
+ addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':'6 SPIELE ONLINE';}});}
 })();
 </script>
 </body>
