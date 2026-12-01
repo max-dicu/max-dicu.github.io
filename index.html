@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maxi D. Studio – Spiele</title>
-<meta name="description" content="Alle Spiele von Maxi D. Studio: Viktors Apokalypse, Viktors Flatter-Flug, Viktors Nachtschicht, Richards Einkaufszentrum, Sophies Winter und Eisrausch.">
+<meta name="description" content="Alle Spiele von Maxi D. Studio: Viktors Apokalypse, Viktors Flatter-Flug, Viktors Nachtschicht, Richards Einkaufszentrum, Sophies Winter, Eisrausch, SNOWLINE und GIANT MODE.">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#06050a">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -129,7 +129,7 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
 <main>
   <nav>
     <div class="logo"><i></i>MAXI D. STUDIO</div>
-    <div class="navr"><div class="live"><b></b><span id="liveTxt">6 SPIELE ONLINE</span></div><a class="ib" href="download.html" title="Download" style="text-decoration:none">⬇️</a><button class="ib snd" id="snd" title="Sound">🔇</button></div>
+    <div class="navr"><div class="live"><b></b><span id="liveTxt">8 SPIELE ONLINE</span></div><a class="ib" href="download.html" title="Download" style="text-decoration:none">⬇️</a><button class="ib snd" id="snd" title="Sound">🔇</button></div>
   </nav>
   <header class="hero">
     <div class="kicker">▸ Spiele direkt im Browser ◂</div>
@@ -160,7 +160,7 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
   <div class="grid" id="grid"></div>
 
   <div class="feats">
-    <div class="fe"><b>6</b><span>Spiele – und es werden mehr</span></div>
+    <div class="fe"><b>8</b><span>Spiele – und es werden mehr</span></div>
     <div class="fe"><b>0 €</b><span>Komplett kostenlos, keine Werbung</span></div>
     <div class="fe"><b>📱💻</b><span>Läuft am Laptop und auf dem Handy</span></div>
     <div class="fe"><b>👥</b><span>Multiplayer &amp; Koop mit Freunden</span></div>
@@ -257,8 +257,30 @@ function sRace(){let z=0;const fl=[...Array(50)].map(()=>({x:rnd(-1,1),y:rnd(-1,
   g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;fl.forEach(f=>{f.z-=dt*1.2;if(f.z<.05){f.z=1;f.x=rnd(-1,1);f.y=rnd(-1,1);}const sx=96+f.x/f.z*40,sy=54+f.y/f.z*30;g.beginPath();g.moveTo(sx,sy);g.lineTo(96+f.x/(f.z+.06)*40,54+f.y/(f.z+.06)*30);g.stroke();});
   g.fillStyle='#8a5a30';g.fillRect(78,96,36,3);g.fillRect(76,102,40,3);g.fillStyle='#c0c8d4';g.fillRect(80,92,2,16);g.fillRect(110,92,2,16);
   g.font='bold 14px sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText(Math.floor(92+Math.sin(t*1.3)*14)+' km/h',96,86);};}
+function sLine(){let z=0;const fl=[...Array(70)].map(()=>({x:rnd(0,W),y:rnd(0,H),s:rnd(.4,1.4)}));
+ return(g,t,dt)=>{z+=dt;const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#070b14');sky.addColorStop(.6,'#1a3a6a');sky.addColorStop(1,'#5ad1ff');g.fillStyle=sky;g.fillRect(0,0,W,H);
+  g.fillStyle='#dfeaff';g.beginPath();g.moveTo(0,70);for(let x=0;x<=W;x+=12)g.lineTo(x,60-Math.abs(Math.sin(x*.05+1))*30);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+  g.fillStyle='rgba(30,40,60,.55)';g.beginPath();g.moveTo(W*.2,46);g.lineTo(W*.24,20);g.lineTo(W*.27,46);g.fill();g.fillRect(W*.215,22,4,6);g.fillStyle='rgba(255,80,80,.8)';g.fillRect(W*.22,25,2,2);
+  g.fillStyle='#2a2e38';g.beginPath();g.moveTo(W*.44,H);g.lineTo(W*.5,62);g.lineTo(W*.52,62);g.lineTo(W*.62,H);g.fill();
+  g.strokeStyle='#ffd23a';g.setLineDash([5,7]);g.lineDashOffset=-z*40;g.beginPath();g.moveTo(W*.53,H);g.lineTo(W*.51,62);g.stroke();g.setLineDash([]);
+  const cx=W*.53+Math.sin(t*1.3)*6,cy=H-22;g.fillStyle='#ff4d6a';g.fillRect(cx-14,cy-8,28,10);g.fillStyle='#1a2030';g.fillRect(cx-9,cy-14,18,7);g.fillStyle='#111';g.fillRect(cx-14,cy+1,6,4);g.fillRect(cx+8,cy+1,6,4);g.fillStyle='rgba(255,255,200,.9)';g.fillRect(cx-12,cy-6,3,2);g.fillRect(cx+9,cy-6,3,2);
+  g.fillStyle='#9a7454';g.beginPath();g.ellipse(W*.82,H-34,14,9,0,0,7);g.fill();g.fillStyle='#fff8ec';g.fillRect(W*.82-4,H-30,2,6);g.fillRect(W*.82+2,H-30,2,6);
+  g.fillStyle='#fff';fl.forEach(f=>{f.y+=dt*20*f.s;f.x+=Math.sin(t+f.s*9)*dt*8;if(f.y>H){f.y=-2;f.x=rnd(0,W);}g.fillRect(f.x,f.y,f.s*1.6,f.s*1.6);});};}
+function sGiant(){let px=0;
+ return(g,t,dt)=>{px=(px+dt*14)%(W+20);const wall=g.createLinearGradient(0,0,0,H);wall.addColorStop(0,'#2d4a80');wall.addColorStop(1,'#3a5a90');g.fillStyle=wall;g.fillRect(0,0,W,H*.62);
+  g.fillStyle='#ffe28a';for(let i=0;i<9;i++){const x=(i*41)%W,y=(i*23)%50+8;g.fillRect(x,y,2,2);}
+  g.fillStyle='#d8b884';g.fillRect(0,H*.62,W,H*.38);g.fillStyle='rgba(120,80,30,.25)';for(let i=0;i<6;i++)g.fillRect(0,H*.62+i*9,W,1);
+  g.fillStyle='#a0703e';g.fillRect(12,H*.36,80,8);g.fillRect(18,H*.36+8,7,H*.26);g.fillRect(80,H*.36+8,7,H*.26);
+  g.fillStyle='#e8402a';g.fillRect(120,H*.62-14,16,14);g.fillStyle='#2a7ae8';g.fillRect(136,H*.62-14,16,14);g.fillStyle='#f2c21a';g.fillRect(128,H*.62-28,16,14);
+  g.fillStyle='#9a7454';g.beginPath();g.ellipse(160,H*.36,16,13,0,0,7);g.fill();g.beginPath();g.ellipse(160,H*.36-14,10,9,0,0,7);g.fill();g.fillStyle='#111';g.fillRect(156,H*.36-16,2,2);g.fillRect(162,H*.36-16,2,2);
+  const x=px-10,y=H*.62+18,s=Math.sin(t*12);g.fillStyle='#2a4a8a';g.fillRect(x-2+s,y-4,2,5);g.fillRect(x+1-s,y-4,2,5);g.fillStyle='#e8402a';g.fillRect(x-3,y-10,6,6);g.fillStyle='#f0c8a0';g.fillRect(x-2,y-14,4,4);
+  g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(W*.7,H*.62+6,26,5,0,0,7);g.fill();
+  g.fillStyle='#ffc93a';for(let i=0;i<4;i++){const cx=40+i*44+Math.sin(t*2+i)*2;g.beginPath();g.ellipse(cx,H*.85+Math.sin(t*3+i)*2,3,4,0,0,7);g.fill();}
+  g.font='bold 13px sans-serif';g.textAlign='right';g.fillStyle='rgba(255,255,255,.85)';g.fillText('2 cm',W-8,H-8);};}
 // ===================== GAMES =====================
 const GAMES=[
+ {id:'giant',name:'GIANT MODE',url:'https://max-dicu.github.io/giantmode/',c:'#ffc93a',c2:'#ff5a3c',desc:'Du bist 2 cm groß und das Haus ist riesig: klettern, Kisten schieben, Brücken bauen, Spielzeugautos fahren – und den Riesen aus allen Spielen ausweichen.',tags:['3D','Abenteuer','Bauen'],isNew:true,scene:sGiant,best:()=>{try{const b=JSON.parse(ls('giantmode-v1')||'{}');return b.parts?'⚡ '+b.parts.length+'/6 Teile · '+(b.coins||0)+' Münzen':null;}catch(e){return null;}}},
+ {id:'line',name:'SNOWLINE',url:'https://max-dicu.github.io/snowline/',c:'#5ad1ff',c2:'#ff4d6a',desc:'Open-World-Winterrennen: Autos, Walross-Schlitten und Schneemobile, Drift auf Eis, Schneesturm – und überall riesige Monster aus deinen Spielen.',tags:['3D','Rennen','Open World'],isNew:true,scene:sLine,best:()=>null},
  {id:'race',name:'Eisrausch',url:'https://max-dicu.github.io/eisrausch/',c:'#9fd8ff',c2:'#ff3b5c',desc:'Extremes Winterrennen aus der Ego-Sicht: 384 Schlitten, Ski und Snowboards, 120 Strecken von Alpen bis Mondpiste – ein Fehler und du crashst.',tags:['3D','Rennen','Ego-Sicht'],isNew:true,scene:sRace,best:()=>{try{const b=JSON.parse(ls('eisrausch-v1')||'{}');return b.stats&&b.stats.races?'🏁 '+b.stats.races+' Rennen · '+b.stats.crashes+' Crashs':null;}catch(e){return null;}}},
  {id:'snow',name:'Sophies Winter',url:'https://max-dicu.github.io/sophies-winter/',c:'#6ad0ff',c2:'#ff6a8a',desc:'Schipp Schnee, verkauf ihn, kauf bessere Schaufeln und neue Gebiete – aber Grimmel schaufelt alles zu und Mathilda will gestreichelt werden.',tags:['3D','Simulator','Gemütlich'],scene:sSnow,best:()=>{try{const b=JSON.parse(ls('sophie-save1')||'{}');return b.total?'❄️ Schon '+Math.floor(b.total)+' Münzen verdient':null;}catch(e){return null;}}},
  {id:'apo',name:'Viktors Apokalypse',url:'https://max-dicu.github.io/viktors-apokalypse/',c:'#ff3b3b',c2:'#ff9a3c',desc:'Überlebe in einer offenen 3D-Welt voller Monster, Bosse, Portale und geheimer Welten – allein oder mit Freunden.',tags:['3D','Survival','Multiplayer'],scene:sApo,best:()=>null},
@@ -335,7 +357,7 @@ function whoosh(){if(!soundOn||!ac())return;const t=AC.currentTime,o=AC.createOs
 
 // ===================== EASTER EGG =====================
 {const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];let p=0;
- addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':'6 SPIELE ONLINE';}});}
+ addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':'8 SPIELE ONLINE';}});}
 })();
 </script>
 <script>
