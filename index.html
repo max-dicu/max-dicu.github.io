@@ -114,6 +114,14 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
 @keyframes shake{25%{transform:translate(2px,-1px)}75%{transform:translate(-2px,1px)}}
 @media (max-width:820px){.featIn{grid-template-columns:1fr}.info{padding:20px}.navr .ib.snd{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;translate:none}}
+.codeBox{position:relative;display:flex;align-items:center;gap:8px;margin:22px auto 0;max-width:460px;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:6px 6px 6px 14px;flex-wrap:wrap}
+.codeBox .cbL{font-family:'VT323',monospace;font-size:20px;letter-spacing:3px;color:var(--muted)}
+.codeBox input{flex:1;min-width:120px;background:transparent;border:0;outline:none;color:var(--text);font:600 16px 'Space Grotesk',system-ui;letter-spacing:2px;text-transform:uppercase;padding:8px 4px}
+.codeBox input::placeholder{text-transform:none;letter-spacing:0;color:var(--muted)}
+.codeBox button{font:700 14px 'Space Grotesk',system-ui;border:0;border-radius:11px;padding:9px 14px;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));cursor:pointer}
+.codeBox .cbMsg{width:100%;font-size:12px;color:var(--muted);padding:2px 0 2px;text-align:left}
+.codeBox.bad{animation:cbShake .35s}.codeBox.good{border-color:#7dffa8}
+@keyframes cbShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
 </head>
 <body>
@@ -128,6 +136,7 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
     <h1 data-t="MAXI D.">MAXI D.</h1>
     <div class="tagline">Hier gibt es <span id="type"></span></div>
     <div class="cta"><a class="btn" href="#spiele">▶ ALLE SPIELE</a><button class="btn ghost" id="rand">🎲 ÜBERRASCH MICH</button><a class="btn ghost" href="download.html">⬇️ DOWNLOAD</a></div>
+    <form class="codeBox" id="codeBox" autocomplete="off"><span class="cbL">🔑 CODE</span><input id="codeIn" maxlength="20" placeholder="Bald Codes erhältlich …" aria-label="Code eingeben"><button type="submit">Einlösen</button><div class="cbMsg" id="codeMsg">Bald Codes erhältlich</div></form>
   </header>
 
   <section class="feat" id="feat">
@@ -328,6 +337,9 @@ function whoosh(){if(!soundOn||!ac())return;const t=AC.currentTime,o=AC.createOs
 {const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];let p=0;
  addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':'6 SPIELE ONLINE';}});}
 })();
+</script>
+<script>
+(function(){const f=document.getElementById('codeBox'),i=document.getElementById('codeIn'),m=document.getElementById('codeMsg');f.onsubmit=(e)=>{e.preventDefault();const c=i.value.trim().toUpperCase().replace(/\s+/g,'');if(c==='BEYZA_2'){f.classList.add('good');m.textContent='✨ Code richtig! Du wirst in den Wolkengarten gebracht …';setTimeout(()=>{location.href='https://max-dicu.github.io/chillort/';},700);return;}f.classList.remove('bad');void f.offsetWidth;f.classList.add('bad');m.textContent=c?'❌ Dieser Code ist (noch) nicht gültig – bald Codes erhältlich!':'Bald Codes erhältlich';};})();
 </script>
 <script src="bday.js?v=1"></script>
 <script>
