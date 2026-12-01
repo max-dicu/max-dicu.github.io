@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maxi D. Studio – Spiele</title>
 <meta name="description" content="Alle Spiele von Maxi D. Studio: Viktors Apokalypse, Viktors Flatter-Flug, Viktors Nachtschicht, Richards Einkaufszentrum, Sophies Winter und Eisrausch.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#06050a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -117,13 +121,13 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
 <main>
   <nav>
     <div class="logo"><i></i>MAXI D. STUDIO</div>
-    <div class="navr"><div class="live"><b></b><span id="liveTxt">6 SPIELE ONLINE</span></div><button class="ib snd" id="snd" title="Sound">🔇</button></div>
+    <div class="navr"><div class="live"><b></b><span id="liveTxt">6 SPIELE ONLINE</span></div><a class="ib" href="download.html" title="Download" style="text-decoration:none">⬇️</a><button class="ib snd" id="snd" title="Sound">🔇</button></div>
   </nav>
   <header class="hero">
     <div class="kicker">▸ Spiele direkt im Browser ◂</div>
     <h1 data-t="MAXI D.">MAXI D.</h1>
     <div class="tagline">Hier gibt es <span id="type"></span></div>
-    <div class="cta"><a class="btn" href="#spiele">▶ ALLE SPIELE</a><button class="btn ghost" id="rand">🎲 ÜBERRASCH MICH</button></div>
+    <div class="cta"><a class="btn" href="#spiele">▶ ALLE SPIELE</a><button class="btn ghost" id="rand">🎲 ÜBERRASCH MICH</button><a class="btn ghost" href="download.html">⬇️ DOWNLOAD</a></div>
   </header>
 
   <section class="feat" id="feat">
@@ -326,5 +330,8 @@ function whoosh(){if(!soundOn||!ac())return;const t=AC.currentTime,o=AC.createOs
 })();
 </script>
 <script src="bday.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script>
 </body>
 </html>
