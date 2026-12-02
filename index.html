@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maxi D. Studio – Spiele</title>
-<meta name="description" content="Alle Spiele von Maxi D. Studio: Viktors Apokalypse, Viktors Flatter-Flug, Viktors Nachtschicht, Richards Einkaufszentrum, Sophies Winter, Eisrausch, SNOWLINE und GIANT MODE.">
+<meta name="description" content="Alle Spiele von Maxi D. Studio: Viktors Apokalypse, Viktors Flatter-Flug, Viktors Nachtschicht, Richards Einkaufszentrum, Sophies Winter, Eisrausch, SNOWLINE, GIANT MODE und 5 Nächte mit Ruslan.">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#06050a">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -129,7 +129,7 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
 <main>
   <nav>
     <div class="logo"><i></i>MAXI D. STUDIO</div>
-    <div class="navr"><div class="live"><b></b><span id="liveTxt">8 SPIELE ONLINE</span></div><a class="ib" href="download.html" title="Download" style="text-decoration:none">⬇️</a><button class="ib snd" id="snd" title="Sound">🔇</button></div>
+    <div class="navr"><div class="live"><b></b><span id="liveTxt">9 SPIELE ONLINE</span></div><a class="ib" href="download.html" title="Download" style="text-decoration:none">⬇️</a><button class="ib snd" id="snd" title="Sound">🔇</button></div>
   </nav>
   <header class="hero">
     <div class="kicker">▸ Spiele direkt im Browser ◂</div>
@@ -160,7 +160,7 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
   <div class="grid" id="grid"></div>
 
   <div class="feats">
-    <div class="fe"><b>8</b><span>Spiele – und es werden mehr</span></div>
+    <div class="fe"><b>9</b><span>Spiele – und es werden mehr</span></div>
     <div class="fe"><b>0 €</b><span>Komplett kostenlos, keine Werbung</span></div>
     <div class="fe"><b>📱💻</b><span>Läuft am Laptop und auf dem Handy</span></div>
     <div class="fe"><b>👥</b><span>Multiplayer &amp; Koop mit Freunden</span></div>
@@ -277,8 +277,17 @@ function sGiant(){let px=0;
   g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(W*.7,H*.62+6,26,5,0,0,7);g.fill();
   g.fillStyle='#ffc93a';for(let i=0;i<4;i++){const cx=40+i*44+Math.sin(t*2+i)*2;g.beginPath();g.ellipse(cx,H*.85+Math.sin(t*3+i)*2,3,4,0,0,7);g.fill();}
   g.font='bold 13px sans-serif';g.textAlign='right';g.fillStyle='rgba(255,255,255,.85)';g.fillText('2 cm',W-8,H-8);};}
+function sGarage(){let t0=0;
+ return(g,t,dt)=>{t0+=dt;g.fillStyle='#050505';g.fillRect(0,0,W,H);const cx=W/2,cy=H*.45;
+  for(let i=12;i>0;i--){const k=i/12,w=W*k*.95,h=H*k*.9;g.fillStyle=`rgb(${18*k|0},${16*k|0},${15*k|0})`;g.fillRect(cx-w/2,cy-h/2,w,h);}
+  for(let i=0;i<8;i++){const k=1-(i/8),y=cy-H*.4*k;g.fillStyle=Math.sin(t*7+i)>-.8?'rgba(220,230,255,'+(.5*k)+')':'rgba(0,0,0,0)';g.fillRect(cx-6*k,y,12*k,2);}
+  const z=(Math.sin(t*.4)*.5+.5),hgt=70*(.4+z*.6),x=cx+Math.sin(t*.3)*10;g.fillStyle='#1a1e26';g.fillRect(x-hgt*.12,cy+H*.4*.5-hgt,hgt*.24,hgt);g.fillStyle='#3a2412';g.fillRect(x-hgt*.08,cy+H*.4*.5-hgt-hgt*.17,hgt*.16,hgt*.17);g.fillStyle='rgba(255,40,30,.8)';g.fillRect(x-hgt*.05,cy+H*.4*.5-hgt-hgt*.1,2,2);g.fillRect(x+hgt*.03,cy+H*.4*.5-hgt-hgt*.1,2,2);
+  g.fillStyle='rgba(120,0,0,.6)';g.beginPath();g.ellipse(W*.3,H*.85,26,7,0,0,7);g.fill();
+  const r=g.createRadialGradient(W*.5,H*.62,4,W*.5,H*.62,90);r.addColorStop(0,'rgba(255,240,200,.18)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,W,H);
+  g.font='bold 12px sans-serif';g.textAlign='right';g.fillStyle='rgba(200,30,20,.9)';g.fillText('TAG '+(1+Math.floor(t/4)%5)+'/5',W-8,H-8);};}
 // ===================== GAMES =====================
 const GAMES=[
+ {id:'nacht5',name:'5 Nächte mit Ruslan',url:'https://max-dicu.github.io/fuenf-naechte/',c:'#c8201a',c2:'#3a2412',desc:'Eingesperrt in einer endlos langen Garage mit Keller, geheimem Keller und Dachboden. Finde die Schlüssel, bevor Ruslan dich findet – allein, mit Bots oder mit bis zu 2 Freunden.',tags:['3D','Horror','Multiplayer'],isNew:true,scene:sGarage,best:()=>{try{const b=JSON.parse(ls('fuenfnaechte-v1')||'{}');return b.wins&&b.wins.length?'🚪 '+b.wins.length+'/5 Enden gefunden':null;}catch(e){return null;}}},
  {id:'giant',name:'GIANT MODE',url:'https://max-dicu.github.io/giantmode/',c:'#ffc93a',c2:'#ff5a3c',desc:'Du bist 2 cm groß und das Haus ist riesig: klettern, Kisten schieben, Brücken bauen, Spielzeugautos fahren – und den Riesen aus allen Spielen ausweichen.',tags:['3D','Abenteuer','Bauen'],isNew:true,scene:sGiant,best:()=>{try{const b=JSON.parse(ls('giantmode-v1')||'{}');return b.parts?'⚡ '+b.parts.length+'/6 Teile · '+(b.coins||0)+' Münzen':null;}catch(e){return null;}}},
  {id:'line',name:'SNOWLINE',url:'https://max-dicu.github.io/snowline/',c:'#5ad1ff',c2:'#ff4d6a',desc:'Open-World-Winterrennen: Autos, Walross-Schlitten und Schneemobile, Drift auf Eis, Schneesturm – und überall riesige Monster aus deinen Spielen.',tags:['3D','Rennen','Open World'],isNew:true,scene:sLine,best:()=>null},
  {id:'race',name:'Eisrausch',url:'https://max-dicu.github.io/eisrausch/',c:'#9fd8ff',c2:'#ff3b5c',desc:'Extremes Winterrennen aus der Ego-Sicht: 384 Schlitten, Ski und Snowboards, 120 Strecken von Alpen bis Mondpiste – ein Fehler und du crashst.',tags:['3D','Rennen','Ego-Sicht'],isNew:true,scene:sRace,best:()=>{try{const b=JSON.parse(ls('eisrausch-v1')||'{}');return b.stats&&b.stats.races?'🏁 '+b.stats.races+' Rennen · '+b.stats.crashes+' Crashs':null;}catch(e){return null;}}},
@@ -357,7 +366,7 @@ function whoosh(){if(!soundOn||!ac())return;const t=AC.currentTime,o=AC.createOs
 
 // ===================== EASTER EGG =====================
 {const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];let p=0;
- addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':'8 SPIELE ONLINE';}});}
+ addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':'9 SPIELE ONLINE';}});}
 })();
 </script>
 <script>
