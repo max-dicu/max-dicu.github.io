@@ -129,7 +129,7 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
 <main>
   <nav>
     <div class="logo"><i></i>MAXI D. STUDIO</div>
-    <div class="navr"><div class="live"><b></b><span id="liveTxt">9 SPIELE ONLINE</span></div><a class="ib" href="download.html" title="Download" style="text-decoration:none">⬇️</a><button class="ib snd" id="snd" title="Sound">🔇</button></div>
+    <div class="navr"><div class="live"><b></b><span id="liveTxt">11 SPIELE ONLINE</span></div><a class="ib" href="download.html" title="Download" style="text-decoration:none">⬇️</a><button class="ib snd" id="snd" title="Sound">🔇</button></div>
   </nav>
   <header class="hero">
     <div class="kicker">▸ Spiele direkt im Browser ◂</div>
@@ -277,6 +277,20 @@ function sGiant(){let px=0;
   g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(W*.7,H*.62+6,26,5,0,0,7);g.fill();
   g.fillStyle='#ffc93a';for(let i=0;i<4;i++){const cx=40+i*44+Math.sin(t*2+i)*2;g.beginPath();g.ellipse(cx,H*.85+Math.sin(t*3+i)*2,3,4,0,0,7);g.fill();}
   g.font='bold 13px sans-serif';g.textAlign='right';g.fillStyle='rgba(255,255,255,.85)';g.fillText('2 cm',W-8,H-8);};}
+function sRestaurant(){let t0=0;const st=[];
+ return(g,t,dt)=>{t0+=dt;const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2a140a');gr.addColorStop(1,'#120804');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  for(let x=0;x<W;x+=W/8){g.fillStyle='rgba(120,70,30,.25)';g.fillRect(x,H*.72,W/8-2,H*.28);}
+  for(let i=0;i<3;i++){const x=W*(.2+i*.3),sw=Math.sin(t0*1.2+i)*6;g.strokeStyle='#000';g.beginPath();g.moveTo(x,0);g.lineTo(x+sw,H*.28);g.stroke();const lg=g.createRadialGradient(x+sw,H*.32,4,x+sw,H*.45,H*.4);lg.addColorStop(0,'rgba(255,200,120,.55)');lg.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=lg;g.fillRect(0,0,W,H);g.fillStyle='#1a3a2a';g.beginPath();g.moveTo(x+sw-16,H*.33);g.lineTo(x+sw+16,H*.33);g.lineTo(x+sw+8,H*.28);g.lineTo(x+sw-8,H*.28);g.fill();
+   g.fillStyle='#e8d8c0';g.fillRect(x-40,H*.62,80,6);g.fillStyle='#c82a2a';g.fillRect(x-38,H*.6,76,3);g.fillStyle='#d89a4a';g.beginPath();g.ellipse(x,H*.59,14,8,0,Math.PI,0);g.fill();if(Math.random()<dt*4)st.push({x:x+(Math.random()-.5)*10,y:H*.56,a:1});}
+  for(let i=st.length-1;i>=0;i--){const p=st[i];p.y-=dt*24;p.a-=dt*.5;p.x+=Math.sin(t0*3+i)*.3;if(p.a<=0){st.splice(i,1);continue;}g.fillStyle='rgba(255,255,255,'+(p.a*.25)+')';g.beginPath();g.arc(p.x,p.y,6+(1-p.a)*10,0,7);g.fill();}
+  g.font='bold '+Math.round(H*.1)+'px Georgia';g.textAlign='center';g.fillStyle='#ffd890';g.shadowColor='#ff9a30';g.shadowBlur=18;g.fillText('SINA SINA',W/2,H*.2);g.shadowBlur=0;g.textAlign='left';};}
+function sSchool(){let t0=0;
+ return(g,t,dt)=>{t0+=dt;g.fillStyle='#04060a';g.fillRect(0,0,W,H);g.fillStyle='#d8dce8';g.beginPath();g.arc(W*.82,H*.18,H*.07,0,7);g.fill();
+  g.fillStyle='#120e0c';g.fillRect(W*.12,H*.32,W*.76,H*.5);for(let f=0;f<3;f++)for(let i=0;i<9;i++){const x=W*.15+i*W*.08,y=H*.37+f*H*.15;const on=Math.sin(t0*7+i*3+f*5)>.93||((i+f*4)%7===0&&Math.sin(t0*2+i)>0);g.fillStyle=on?'rgba(220,235,255,.7)':'#1a2026';g.fillRect(x,y,W*.05,H*.09);}
+  const ex=W*(.3+.4*((Math.sin(t0*.3)+1)/2));g.fillStyle='#ff2a1a';g.beginPath();g.arc(ex-4,H*.41,2,0,7);g.arc(ex+4,H*.41,2,0,7);g.fill();
+  for(let i=0;i<14;i++){const x=(i/14)*W+Math.sin(i)*20;g.fillStyle='#050807';g.beginPath();g.moveTo(x,H*.85);g.lineTo(x+18,H*.52+Math.sin(i*3)*20);g.lineTo(x+36,H*.85);g.fill();}
+  const fg=g.createLinearGradient(0,H*.6,0,H);fg.addColorStop(0,'rgba(60,70,80,0)');fg.addColorStop(1,'rgba(60,70,80,.45)');g.fillStyle=fg;g.fillRect(0,0,W,H);
+  g.fillStyle='#0e1820';g.fillRect(W*.36,H*.86,W*.28,H*.1);g.font='bold '+Math.round(H*.05)+'px Georgia';g.textAlign='center';g.fillStyle='#dfe6ea';g.fillText('WALROSS GYMNASIUM',W/2,H*.925);g.textAlign='left';};}
 function sGarage(){let t0=0;
  return(g,t,dt)=>{t0+=dt;g.fillStyle='#050505';g.fillRect(0,0,W,H);const cx=W/2,cy=H*.45;
   for(let i=12;i>0;i--){const k=i/12,w=W*k*.95,h=H*k*.9;g.fillStyle=`rgb(${18*k|0},${16*k|0},${15*k|0})`;g.fillRect(cx-w/2,cy-h/2,w,h);}
@@ -287,6 +301,8 @@ function sGarage(){let t0=0;
   g.font='bold 12px sans-serif';g.textAlign='right';g.fillStyle='rgba(200,30,20,.9)';g.fillText('TAG '+(1+Math.floor(t/4)%5)+'/5',W-8,H-8);};}
 // ===================== GAMES =====================
 const GAMES=[
+ {id:'sina',name:'The Sina Sina Restaurant',url:'https://max-dicu.github.io/sina-sina/',c:'#e8a040',c2:'#5a1a0a',desc:'Dein eigenes 3D-Restaurant: schneiden, grillen, braten, backen – und Walrosse, Pusha, Ruslan, Carolina, Aliens und den Verschlucker bedienen. 41 Rezepte, Ausbau, Events.',tags:['3D','Kochen','Simulation'],isNew:true,scene:sRestaurant,best:()=>{try{const b=JSON.parse(ls('sinasina-v1')||'{}');return b.day?'🍽️ Tag '+b.day+' · '+Math.round(b.money||0)+' 🪙':null;}catch(e){return null;}}},
+ {id:'gym',name:'Walross Gymnasium',url:'https://max-dicu.github.io/walross-gymnasium/',c:'#8ab0c8',c2:'#0a1218',desc:'Eingesperrt in einer riesigen Schule mitten im Wald. 3 Etagen, ein Glasgang, 7 Missionen – und DIE FUSION aus allen Monstern jagt dich.',tags:['3D','Horror','Ego'],isNew:true,scene:sSchool,best:()=>{try{const b=JSON.parse(ls('walross-gym-v1')||'{}');return b.flags&&b.flags.escaped?'🏃 Entkommen!':b.m?'📋 Mission '+(b.m+1)+'/7':null;}catch(e){return null;}}},
  {id:'nacht5',name:'5 Nächte mit Ruslan',url:'https://max-dicu.github.io/fuenf-naechte/',c:'#c8201a',c2:'#3a2412',desc:'Eingesperrt in einer endlos langen Garage mit Keller, geheimem Keller und Dachboden. Finde die Schlüssel, bevor Ruslan dich findet – allein, mit Bots oder mit bis zu 2 Freunden.',tags:['3D','Horror','Multiplayer'],isNew:true,scene:sGarage,best:()=>{try{const b=JSON.parse(ls('fuenfnaechte-v1')||'{}');return b.wins&&b.wins.length?'🚪 '+b.wins.length+'/5 Enden gefunden':null;}catch(e){return null;}}},
  {id:'giant',name:'GIANT MODE',url:'https://max-dicu.github.io/giantmode/',c:'#ffc93a',c2:'#ff5a3c',desc:'Du bist 2 cm groß und das Haus ist riesig: klettern, Kisten schieben, Brücken bauen, Spielzeugautos fahren – und den Riesen aus allen Spielen ausweichen.',tags:['3D','Abenteuer','Bauen'],isNew:true,scene:sGiant,best:()=>{try{const b=JSON.parse(ls('giantmode-v1')||'{}');return b.parts?'⚡ '+b.parts.length+'/6 Teile · '+(b.coins||0)+' Münzen':null;}catch(e){return null;}}},
  {id:'line',name:'SNOWLINE',url:'https://max-dicu.github.io/snowline/',c:'#5ad1ff',c2:'#ff4d6a',desc:'Open-World-Winterrennen: Autos, Walross-Schlitten und Schneemobile, Drift auf Eis, Schneesturm – und überall riesige Monster aus deinen Spielen.',tags:['3D','Rennen','Open World'],isNew:true,scene:sLine,best:()=>null},
