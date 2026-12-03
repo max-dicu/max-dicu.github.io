@@ -112,7 +112,17 @@ footer{margin-top:50px;text-align:center;color:var(--muted);font-size:14px;font-
 body.horror{animation:shake .25s infinite}
 body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
 @keyframes shake{25%{transform:translate(2px,-1px)}75%{transform:translate(-2px,1px)}}
-@media (max-width:820px){.featIn{grid-template-columns:1fr}.info{padding:20px}.navr .ib.snd{display:none}}
+@media (max-width:600px){.featIn{grid-template-columns:minmax(0,1fr);min-height:0}.info{padding:14px 16px 16px;gap:8px;min-width:0}.info p{overflow-wrap:anywhere}.navr .ib.snd{display:none}
+main{padding:0 10px 40px}nav{padding:12px 0}.logo{font-size:17px}.logo i{width:24px;height:24px}.live{font-size:16px}
+header.hero{padding:14px 0 8px}.kicker{font-size:16px;letter-spacing:4px}h1{font-size:clamp(40px,14vw,64px);margin:6px 0}.tagline{font-size:16px}
+.cta{gap:8px;margin-top:12px}.btn{font-size:13px;padding:10px 14px;border-radius:11px;gap:6px}
+.feat{margin:16px 0 8px;border-radius:20px}.featIn{border-radius:18px}.info .lab{font-size:16px;letter-spacing:3px}.info h2{font-size:24px}
+.info p{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tag{font-size:10px;padding:3px 8px}
+.marq{margin:18px -10px}.marq div{font-size:16px;padding:8px 0}.sec{margin:20px 0 10px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;perspective:none}.card{border-radius:16px;transform:none}.cin{border-radius:14px}
+.cb{padding:9px 10px 11px;gap:5px;transform:none}.cb .name{font-size:14px}.cb .desc{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:0 0 auto}
+.cb .tags{display:none}.play{margin-top:auto;padding:8px;font-size:12px;border-radius:9px}.num{font-size:22px;top:6px;right:9px}.new{font-size:9px;padding:3px 6px;top:7px;left:7px;letter-spacing:1px}
+.feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}.fe{padding:12px}.fe b{font-size:22px}.fe span{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;translate:none}}
 .codeBox{position:relative;display:flex;align-items:center;gap:8px;margin:22px auto 0;max-width:460px;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:6px 6px 6px 14px;flex-wrap:wrap}
 .codeBox .cbL{font-family:'VT323',monospace;font-size:20px;letter-spacing:3px;color:var(--muted)}
@@ -122,6 +132,7 @@ body.horror #bg{filter:hue-rotate(-40deg) saturate(3)}
 .codeBox .cbMsg{width:100%;font-size:12px;color:var(--muted);padding:2px 0 2px;text-align:left}
 .codeBox.bad{animation:cbShake .35s}.codeBox.good{border-color:#7dffa8}
 @keyframes cbShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (max-width:600px){.codeBox{margin-top:12px;padding:4px 4px 4px 10px}.codeBox .cbL{font-size:16px}.codeBox input{font-size:14px;padding:6px 2px}}
 </style>
 </head>
 <body>
