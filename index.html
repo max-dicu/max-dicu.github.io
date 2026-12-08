@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maxi D. Studio – Spiele</title>
 <meta name="description" content="Alle Spiele von Maxi D. Studio: Viktors Apokalypse, Viktors Flatter-Flug, Viktors Nachtschicht, Richards Einkaufszentrum, Sophies Winter, Eisrausch, SNOWLINE, GIANT MODE und 5 Nächte mit Ruslan.">
@@ -334,7 +335,30 @@ function sGarage(){let t0=0;
   const r=g.createRadialGradient(W*.5,H*.62,4,W*.5,H*.62,90);r.addColorStop(0,'rgba(255,240,200,.18)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,W,H);
   g.font='bold 12px sans-serif';g.textAlign='right';g.fillStyle='rgba(200,30,20,.9)';g.fillText('TAG '+(1+Math.floor(t/4)%5)+'/5',W-8,H-8);};}
 // ===================== GAMES =====================
+
+function sGiga(){let t0=0;const drops=[];for(let i=0;i<70;i++)drops.push([Math.random(),Math.random(),.5+Math.random()]);
+ return(g,t,dt)=>{t0+=dt;g.fillStyle='#0b0a1c';g.fillRect(0,0,W,H);for(let i=0;i<9;i++){const x=i*W/8-10,h=H*(.35+((i*37)%50)/100);g.fillStyle='#141228';g.fillRect(x,H-h,W/9,h);for(let y=H-h+6;y<H-10;y+=9)for(let k=0;k<3;k++)if(((i*7+y+k*3)|0)%5<2){g.fillStyle=['#ff3a9a','#40e0ff','#ffe8a0'][(i+k)%3];g.fillRect(x+6+k*9,y,4,4);}}
+  g.fillStyle='#10131f';g.fillRect(0,H*.78,W,H*.22);const sx=W*.5,sy=H*.78,f=1+Math.sin(t0*6)*.06;g.fillStyle='#1a1a1a';g.fillRect(sx-14*f,sy-46,28*f,26);g.fillStyle='#f0c090';g.fillRect(sx-9,sy-64,18,17);g.fillStyle='#2a3a6a';g.fillRect(sx-11,sy-20,9,20);g.fillRect(sx+2,sy-20,9,20);
+  const up=Math.sin(t0*6)>0;g.fillStyle='#9aa0b0';g.fillRect(sx-40,sy-(up?74:52),80,4);g.fillStyle='#ffd84a';g.fillRect(sx-46,sy-(up?80:58),10,16);g.fillRect(sx+36,sy-(up?80:58),10,16);
+  g.strokeStyle='rgba(140,176,255,.5)';g.lineWidth=1;for(const d of drops){d[1]+=dt*d[2]*1.2;if(d[1]>1)d[1]=0;g.beginPath();g.moveTo(d[0]*W,d[1]*H);g.lineTo(d[0]*W-1,d[1]*H+8);g.stroke();}
+  g.textAlign='center';g.font='bold '+Math.round(H*.055)+'px Arial';g.fillStyle='#40e0ff';g.fillText('+'+(Math.floor(t0*7)%999)+' 💪',W/2,H*.3);g.textAlign='left';};}
+function sKraft(){let t0=0;
+ return(g,t,dt)=>{t0+=dt;const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#8ec8f0');gr.addColorStop(1,'#d8eefa');g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle='#2a7ab0';g.fillRect(0,H*.72,W,H*.28);
+  g.fillStyle='#5aa04a';g.beginPath();g.ellipse(W*.5,H*.75,W*.42,H*.12,0,0,7);g.fill();g.fillStyle='#eef4fa';g.beginPath();g.ellipse(W*.28,H*.71,W*.16,H*.06,0,0,7);g.fill();g.fillStyle='#5a3a2a';g.beginPath();g.moveTo(W*.68,H*.72);g.lineTo(W*.8,H*.42);g.lineTo(W*.92,H*.72);g.fill();g.fillStyle='#ff6a1a';g.fillRect(W*.785,H*.41,W*.03,6);
+  const x=W*.45+Math.sin(t0*.8)*W*.08,y=H*.62;g.fillStyle='#2a5ab0';g.fillRect(x-8,y-26,16,20);g.fillStyle='#f0c8a0';g.fillRect(x-7,y-40,14,13);g.fillStyle='#7a5a4a';g.fillRect(x-10,y-26,20,24);
+  const r=(t0*40)%120;g.strokeStyle='rgba(154,216,255,'+(1-r/120)+')';g.lineWidth=4;g.beginPath();g.arc(x,y-20,r,0,7);g.stroke();
+  };}
+function sMulti(){let t0=0;
+ return(g,t,dt)=>{t0+=dt;g.fillStyle='#0a0618';g.fillRect(0,0,W,H);for(let i=0;i<60;i++){g.fillStyle='rgba(255,255,255,'+(.3+((i*13)%7)/10)+')';g.fillRect((i*97)%W,(i*53)%H,1.5,1.5);}
+  const cx=W/2,cy=H*.55,cols=['#c8dcf0','#2a2a30','#c03030','#8a6a40','#9ac0e8','#02020a','#b0c8d8','#f0d8b0'];
+  for(let i=0;i<8;i++){const a=i/8*6.283+t0*.25,x=cx+Math.cos(a)*W*.34,y=cy+Math.sin(a)*H*.26;g.fillStyle=cols[i];g.beginPath();g.ellipse(x,y,14,20,0,0,7);g.fill();g.strokeStyle='#ffd84a';g.lineWidth=3;g.stroke();}
+  const p=1+Math.sin(t0*3)*.08;g.fillStyle='#c0a0ff';g.beginPath();g.arc(cx,cy,24*p,0,7);g.fill();g.strokeStyle='#1a0a2a';g.lineWidth=2;g.beginPath();g.moveTo(cx-10,cy-18);g.lineTo(cx+2,cy-2);g.lineTo(cx-6,cy+8);g.lineTo(cx+8,cy+20);g.stroke();
+  };}
 const GAMES=[
+ {id:'giga',name:'GIGA CHADS – Dunkle Zeit im nassen Universum',url:'https://max-dicu.github.io/giga-chads/',c:'#ffd84a',c2:'#0b0a1c',desc:'Trainings-Simulator in einer nassen Neon-Stadt: Kraft und Ausdauer trainieren, 4 Gyms hinter Toren, 16 Pets aus 4 Eiern (auch Mathilda und Masik), 4 Bosse bis zum Walross-Imperator, Rebirth für dauerhafte Boni.',tags:['3D','Simulator','Pets'],isNew:true,scene:sGiga,best:()=>{try{const b=JSON.parse(ls('gigachads-v1')||'null');return b&&b.reps?'💪 '+new Intl.NumberFormat('de',{notation:'compact'}).format(Math.floor(b.kraft))+' · 🔁 '+b.rb:null;}catch(e){return null;}}},
+ {id:'kraft',name:'Die Kräfte des Walrosses',url:'https://max-dicu.github.io/walross-kraefte/',c:'#9ad8ff',c2:'#04121e',desc:'Superkräfte-Open-World-RPG: Maxi bekommt die Kräfte der alten Walrosse. 4 Kräfte, 3 Formen (Eis, Titan), Hafen, Eiswald und Glutberg, 4 Bosse und eine Geschichte in 8 Kapiteln mit Nina, Pusha und Carolina.',tags:['3D','RPG','Open World'],isNew:true,scene:sKraft,best:()=>{try{const b=JSON.parse(ls('walrosskraefte-v1')||'null');return b&&b.playT?(b.done?'🏆 Geschafft':'📖 Kapitel '+(b.ch+1)+'/8')+' · Lv '+b.lvl:null;}catch(e){return null;}}},
+ {id:'multi',name:'MAXI: Multiverse Collapse',url:'https://max-dicu.github.io/multiverse-collapse/',c:'#c0a0ff',c2:'#0a0618',desc:'Der Kern des Multiversums bricht! Vom Nexus aus durch 8 Portale in die Universen der Maxi-D-Spiele: Winter, Supermarkt, Freizeitpark, Ryokan, Eis, Weltall, Schule, Küche. Neue Fähigkeiten, 9 Kapitel, Endboss Der Riss.',tags:['3D','Abenteuer','Multiversum'],isNew:true,scene:sMulti,best:()=>{try{const b=JSON.parse(ls('multiverse-v1')||'null');return b&&b.playT?(b.won?'🏆 Gerettet':'🌀 '+b.done.length+'/8 Universen'):null;}catch(e){return null;}}},
+
  {id:'kage',name:'WALROSS WALD – Das Gasthaus im Walross-Wald',url:'https://max-dicu.github.io/walross-wald/',c:'#a0141a',c2:'#1a0a06',desc:'Gefangen in einem japanischen Gasthaus mitten im Walross-Wald. 3 Stockwerke mit begehbaren Treppen, große Flure, viele Wandschränke zum Verstecken, Rätsel und Ofuda-Siegel – DIE FUSION aus Ruslan, Richard, Viktor und Daniel kriecht durch die Flure: peta… peta…',tags:['3D','Horror','Ego'],isNew:true,scene:sRyokan,best:()=>{try{const b=JSON.parse(ls('walrosswald-v1')||'null');return b?'🏮 Stockwerk '+(b.level+1)+'/3':null;}catch(e){return null;}}},
  {id:'park',name:'Daniels Freizeitpark',url:'https://max-dicu.github.io/daniels-freizeitpark/',c:'#e02020',c2:'#1a0404',desc:'Nachts eingesperrt in einem riesigen verlassenen Freizeitpark. 14 Bereiche, Riesenrad, Achterbahn, Geisterbahn – Daniel jagt dich, dazu Viktor, Richard, Mama Iva, Walrosse und viele mehr.',tags:['3D','Horror','Open World'],isNew:true,scene:sPark,best:()=>{try{const b=JSON.parse(ls('daniels-park-best')||'{}');if(Object.keys(b).length)return '🏃 Entkommen!';const s=JSON.parse(ls('daniels-park-v1')||'null');return s?'⚡ '+s.fuses.length+'/5 Sicherungen':null;}catch(e){return null;}}},
  {id:'drop',name:'Freifall – Der Dropper',url:'https://max-dicu.github.io/freifall/',c:'#4dd4ff',c2:'#0b1020',desc:'3000 Level Dropper: Normal, Hard und Extrem mit je 1000 Leveln. 25 Welten, Formlöcher, Laser, Drehplatten, Quetscher – lande im Wasser! Avatar mit allen Skins, Trails & Adventskalender.',tags:['3D','Dropper','Geschick'],isNew:true,scene:sDrop,best:()=>{try{const b=JSON.parse(ls('freifall-v2')||'null');return b?'🪂 N '+b.done[0]+' · H '+b.done[1]+' · X '+b.done[2]:null;}catch(e){return null;}}},
@@ -349,6 +373,7 @@ const GAMES=[
  {id:'flap',name:'Viktors Flatter-Flug',url:'https://max-dicu.github.io/summ-game/',c:'#ffcf3a',c2:'#2f9de6',desc:'Flieg durch die Lücken – so weit du kannst. Mit Splitscreen-Multiplayer gegen deine Freunde.',tags:['Arcade','Highscore','Multiplayer'],scene:sFlap,best:()=>{const b=+ls('summ-best');return b?`🏆 Dein Rekord: ${b}`:null;}},
  {id:'night',name:'Viktors Nachtschicht',url:'https://max-dicu.github.io/viktors-nachtschicht/',c:'#9a7bff',c2:'#ff3b8a',desc:'Überstehe die Nacht im Sicherheitsraum – Kameras im Blick, Türen zu. Bis zu 4 Spieler im Koop.',tags:['Horror','Koop','bis 4 Spieler'],scene:sNight,best:()=>{const n=+ls('viktor.night');return n>1?`🌙 Du bist bei Nacht ${n}`:null;}},
  {id:'shop',name:'Richards Einkaufszentrum',url:'https://max-dicu.github.io/richards-einkaufszentrum/',c:'#c8d86a',c2:'#b01818',desc:'Nachtschicht im riesigen verfallenen Supermarkt. Räum die Regale ein, versteck dich an Kasse 2 – und lauf, wenn Bernhard der Verschlucker einatmet.',tags:['Horror','Retro-3D','Endlos-Modus'],scene:sShop,best:()=>{try{const b=JSON.parse(ls('richard-best')||'{}');if(b.endlos)return`🛒 Endlos-Rekord: ${fmt(b.endlos.t)}`;const w=Object.values(b).find(x=>x.w);return w?'🛒 Schicht überlebt ✓':null;}catch(e){return null;}}}];
+try{document.getElementById('liveTxt').textContent=GAMES.length+' SPIELE ONLINE';}catch(e){}
 
 // ===================== RENDER LOOP =====================
 const views=[];function addView(cv,scene){const v={cv,g:cv.getContext('2d'),draw:scene(),vis:true};v.g.imageSmoothingEnabled=false;views.push(v);
@@ -419,13 +444,13 @@ function whoosh(){if(!soundOn||!ac())return;const t=AC.currentTime,o=AC.createOs
 
 // ===================== EASTER EGG =====================
 {const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];let p=0;
- addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':'9 SPIELE ONLINE';}});}
+ addEventListener('keydown',e=>{p=e.code===code[p]?p+1:(e.code===code[0]?1:0);if(p===code.length){p=0;document.body.classList.toggle('horror');$('liveTxt').textContent=document.body.classList.contains('horror')?'ER SIEHT DICH':GAMES.length+' SPIELE ONLINE';}});}
 })();
 </script>
 <script>
 (function(){const f=document.getElementById('codeBox'),i=document.getElementById('codeIn'),m=document.getElementById('codeMsg');f.onsubmit=(e)=>{e.preventDefault();const c=i.value.trim().toUpperCase().replace(/\s+/g,'');if(c==='BEYZA_2'){f.classList.add('good');m.textContent='✨ Code richtig! Du wirst in den Wolkengarten gebracht …';setTimeout(()=>{location.href='https://max-dicu.github.io/chillort/';},700);return;}f.classList.remove('bad');void f.offsetWidth;f.classList.add('bad');m.textContent=c?'❌ Dieser Code ist (noch) nicht gültig – bald Codes erhältlich!':'Bald Codes erhältlich';};})();
 </script>
-<script src="bday.js?v=1"></script>
+<script src="bday.js?v=2"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
